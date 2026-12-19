@@ -139,12 +139,12 @@ export async function generateNovidadesExcel(
     const worksheet = workbook.addWorksheet('Anuncios');
 
     const rows = offers.map((offer) => [
-        offer.novidade,
-        offer.type,
         offer.neighborhood,
         offer.info,
         parsePriceToNumber(offer.price),
         offer.link,
+        offer.type,
+        offer.novidade,
         offer.date instanceof Date ? offer.date : new Date(offer.date),
     ]);
 
@@ -158,28 +158,28 @@ export async function generateNovidadesExcel(
             showRowStripes: true,
         },
         columns: [
-            {name: 'Novidade', filterButton: true},
-            {name: 'Tipo', filterButton: true},
             {name: 'Bairro', filterButton: true},
             {name: 'Info', filterButton: true},
             {name: 'Valor', filterButton: true},
             {name: 'Link', filterButton: true},
+            {name: 'Tipo', filterButton: true},
+            {name: 'Novidade', filterButton: true},
             {name: 'Data', filterButton: true},
         ],
         rows: rows.length > 0 ? rows : [['Não', '', '', '', null, '', '']],
     });
 
     worksheet.columns = [
-        {width: 12}, // Novidade
-        {width: 14}, // Tipo
         {width: 26}, // Bairro
         {width: 45}, // Info
         {width: 18}, // Valor
         {width: 60}, // Link
+        {width: 14}, // Tipo
+        {width: 12}, // Novidade
         {width: 20}, // Data
     ];
 
-    const valorCol = worksheet.getColumn(5);
+    const valorCol = worksheet.getColumn(3);
     valorCol.numFmt = 'R$ #,##0.00';
 
     const dataCol = worksheet.getColumn(7);
