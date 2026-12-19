@@ -102,8 +102,8 @@ export class Scam {
         console.log('Landel');
         await Scam.ApiInfo(Casas.Landel, offers);
         console.log('Landel2');
-        await Scam.ApiInfo(Casas.SiImoveis, offers);
-        console.log('SiImoveis');
+        // await Scam.ApiInfo(Casas.SiImoveis, offers);
+        // console.log('SiImoveis');
         await Scam.ApiInfoFormData(Casas.Imperial, offers, new URLSearchParams(FormData.Imperial_Casa));
         await Scam.ApiInfoFormData(Terrenos.Imperial, offers, new URLSearchParams(FormData.Imperial_Terreno));
         return offers;
