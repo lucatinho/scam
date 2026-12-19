@@ -11,6 +11,7 @@ import {Sites} from "../../shared/models/sites.model";
 import {Terrenos} from "../../shared/utils/terrenos.utils";
 import {Casas} from "../../shared/utils/casas.utils";
 import {FormData} from "../../shared/utils/formdata.utils";
+import {generateNovidadesExcel, markNovidadesAndUpdateHistory} from "../../shared/utils/novidades.utils";
 
 
 class ScamController {
@@ -41,6 +42,26 @@ class ScamController {
 
             return res.status(200).send({offers});
         } catch (err) {
+            return res.status(400).send({error: 'Erro interno'});
+        }
+    }
+
+    public async scamExcelNovidades(req: Request, res: Response): Promise<any> {
+        try {
+            const offers = await Scam.PegarInfoAllsites();
+            const {offersWithStatus, novidadesCount} = markNovidadesAndUpdateHistory(offers);
+
+            await generateNovidadesExcel(offersWithStatus);
+
+            console.log(`Arquivo Excel com novidades gerado com sucesso! Novidades: ${novidadesCount}/${offersWithStatus.length}`);
+
+            return res.status(200).send({
+                total: offersWithStatus.length,
+                novidades: novidadesCount,
+                offers: offersWithStatus,
+            });
+        } catch (err) {
+            console.error('Erro ao gerar Excel de novidades:', err);
             return res.status(400).send({error: 'Erro interno'});
         }
     }
